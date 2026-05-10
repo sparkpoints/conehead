@@ -15,6 +15,12 @@ from .kernel import KernelMono, KernelPoly
 from .dosegrid import DoseGrid
 # from .convolve_c import convolve_c # pylint: disable=E0611
 from .nist import mu_water
+try:
+    import taichi as ti
+    from . import taichi_kernels as tk
+    TAICHI_AVAILABLE = True
+except ImportError:
+    TAICHI_AVAILABLE = False
 
 
 
@@ -538,24 +544,43 @@ class Conehead:
 
         # Perform hit testing to find which dose grid voxels are in the beam
         print("Performing hit-testing of dose grid voxels...")
-        dose_grid_blocked_device = cuda.to_device(np.zeros(self.dose_grid.size))
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_blocked_device.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_blocked_device.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_blocked_device.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_hit_test[blockspergrid, threadsperblock](
-            dose_grid_blocked_device,
-            cuda.to_device(self.dose_grid.size),
-            cuda.to_device(self.dose_grid.origin),
-            cuda.to_device(self.dose_grid.spacing),
-            cuda.to_device(source.position),
-            cuda.to_device(source.v_y),
-            cuda.to_device(source.transform),
-            cuda.to_device(block.block_values),
-            settings['fluenceResampling']
-        )
-        dose_grid_blocked = dose_grid_blocked_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_blocked_device = cuda.to_device(np.zeros(self.dose_grid.size, dtype=np.float32))
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(self.dose_grid.size[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(self.dose_grid.size[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(self.dose_grid.size[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_hit_test[blockspergrid, threadsperblock](
+                dose_grid_blocked_device,
+                cuda.to_device(self.dose_grid.size),
+                cuda.to_device(self.dose_grid.origin),
+                cuda.to_device(self.dose_grid.spacing),
+                cuda.to_device(source.position),
+                cuda.to_device(source.v_y),
+                cuda.to_device(source.transform),
+                cuda.to_device(block.block_values),
+                settings['fluenceResampling']
+            )
+            dose_grid_blocked = dose_grid_blocked_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_blocked_ti = ti.field(dtype=ti.f32, shape=self.dose_grid.size)
+            block_values_ti = ti.field(dtype=ti.f32, shape=block.block_values.shape)
+            block_values_ti.from_numpy(block.block_values.astype(np.float32))
+            tk.hit_test_kernel(
+                dose_grid_blocked_ti,
+                ti.Vector(self.dose_grid.size),
+                ti.Vector(self.dose_grid.origin),
+                ti.Vector(self.dose_grid.spacing),
+                ti.Vector(source.position),
+                ti.Vector(source.v_y),
+                ti.Matrix(source.transform),
+                block_values_ti,
+                settings['fluenceResampling']
+            )
+            dose_grid_blocked = dose_grid_blocked_ti.to_numpy()
+        else:
+            raise RuntimeError("No GPU acceleration available (CUDA or Taichi/Metal)")
 
 
         print("Interpolating densities at points in dose grid...")
@@ -565,77 +590,129 @@ class Conehead:
             np.linspace(self.dose_grid.origin[2], self.dose_grid.origin[2] + self.dose_grid.size[2] * self.dose_grid.spacing[2], self.dose_grid.size[2])
         )
         dose_grid_densities = np.float32(phantom_densities_interp((xx, yy, zz)))
-        dose_grid_densities_device = cuda.to_device(dose_grid_densities)
-
 
 
         print("Calculating effective depths...")
-        dose_grid_densities_device = cuda.to_device(dose_grid_densities)
-        dose_grid_d_eff_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_densities.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_densities.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_densities.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_d_eff[blockspergrid, threadsperblock](
-            cuda.to_device(self.dose_grid.size),
-            cuda.to_device(self.dose_grid.origin),
-            cuda.to_device(self.dose_grid.spacing),
-            dose_grid_densities_device,
-            cuda.to_device(source.position),
-            dose_grid_d_eff_device
-        )
-        dose_grid_d_eff = dose_grid_d_eff_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_densities_device = cuda.to_device(dose_grid_densities)
+            dose_grid_d_eff_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(dose_grid_densities.shape[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(dose_grid_densities.shape[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(dose_grid_densities.shape[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_d_eff[blockspergrid, threadsperblock](
+                cuda.to_device(self.dose_grid.size),
+                cuda.to_device(self.dose_grid.origin),
+                cuda.to_device(self.dose_grid.spacing),
+                dose_grid_densities_device,
+                cuda.to_device(source.position),
+                dose_grid_d_eff_device
+            )
+            dose_grid_d_eff = dose_grid_d_eff_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_densities_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_densities_ti.from_numpy(dose_grid_densities)
+            dose_grid_d_eff_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            tk.d_eff_kernel(
+                ti.Vector(self.dose_grid.size),
+                ti.Vector(self.dose_grid.origin),
+                ti.Vector(self.dose_grid.spacing),
+                dose_grid_densities_ti,
+                ti.Vector(source.position),
+                dose_grid_d_eff_ti
+            )
+            dose_grid_d_eff = dose_grid_d_eff_ti.to_numpy()
 
 
         print("Calculating off-axis distances")
-        dose_grid_oad = np.zeros_like(dose_grid_densities, dtype=np.float32)
-        dose_grid_oad_device = cuda.to_device(dose_grid_oad)
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_oad.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_oad.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_oad.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_oad[blockspergrid, threadsperblock](
-            dose_grid_oad_device,
-            cuda.to_device(self.dose_grid.size),
-            cuda.to_device(self.dose_grid.origin),
-            cuda.to_device(self.dose_grid.spacing),
-            cuda.to_device(source.position),
-            source.sad,
-            cuda.to_device(source.transform),
-            cuda.to_device(source.v_y)
-        )
-        dose_grid_oad = dose_grid_oad_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_oad_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(self.dose_grid.size[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(self.dose_grid.size[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(self.dose_grid.size[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_oad[blockspergrid, threadsperblock](
+                dose_grid_oad_device,
+                cuda.to_device(self.dose_grid.size),
+                cuda.to_device(self.dose_grid.origin),
+                cuda.to_device(self.dose_grid.spacing),
+                cuda.to_device(source.position),
+                source.sad,
+                cuda.to_device(source.transform),
+                cuda.to_device(source.v_y)
+            )
+            dose_grid_oad = dose_grid_oad_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_oad_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            tk.oad_kernel(
+                dose_grid_oad_ti,
+                ti.Vector(self.dose_grid.size),
+                ti.Vector(self.dose_grid.origin),
+                ti.Vector(self.dose_grid.spacing),
+                ti.Vector(source.position),
+                source.sad,
+                ti.Matrix(source.transform),
+                ti.Vector(source.v_y)
+            )
+            dose_grid_oad = dose_grid_oad_ti.to_numpy()
 
 
         print("Calculating photon fluence...")
-        dose_grid_fluence = np.zeros_like(dose_grid_densities, dtype=np.float32)
-        dose_grid_fluence_device = cuda.to_device(dose_grid_fluence)
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_fluence.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_fluence.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_fluence.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_fluence[blockspergrid, threadsperblock](
-            dose_grid_fluence_device,
-            dose_grid_oad_device,
-            dose_grid_blocked_device,
-            cuda.to_device(self.dose_grid.size),
-            cuda.to_device(self.dose_grid.origin),
-            cuda.to_device(self.dose_grid.spacing),
-            cuda.to_device(source.position),
-            source.sad,
-            settings['sPri'],
-            settings['zAnn'],
-            settings['sAnn'],
-            settings['rInner'],
-            settings['rOuter'],
-            settings['zExp'],
-            settings['sExp'],
-            settings['kExp']
-        )
-        dose_grid_fluence = dose_grid_fluence_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_fluence_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
+            dose_grid_oad_device = cuda.to_device(dose_grid_oad)
+            dose_grid_blocked_device = cuda.to_device(dose_grid_blocked)
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(dose_grid_fluence_device.shape[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(dose_grid_fluence_device.shape[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(dose_grid_fluence_device.shape[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_fluence[blockspergrid, threadsperblock](
+                dose_grid_fluence_device,
+                dose_grid_oad_device,
+                dose_grid_blocked_device,
+                cuda.to_device(self.dose_grid.size),
+                cuda.to_device(self.dose_grid.origin),
+                cuda.to_device(self.dose_grid.spacing),
+                cuda.to_device(source.position),
+                source.sad,
+                settings['sPri'],
+                settings['zAnn'],
+                settings['sAnn'],
+                settings['rInner'],
+                settings['rOuter'],
+                settings['zExp'],
+                settings['sExp'],
+                settings['kExp']
+            )
+            dose_grid_fluence = dose_grid_fluence_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_fluence_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_oad_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_oad_ti.from_numpy(dose_grid_oad)
+            dose_grid_blocked_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_blocked_ti.from_numpy(dose_grid_blocked)
+            tk.fluence_kernel(
+                dose_grid_fluence_ti,
+                dose_grid_oad_ti,
+                dose_grid_blocked_ti,
+                ti.Vector(self.dose_grid.size),
+                ti.Vector(self.dose_grid.origin),
+                ti.Vector(self.dose_grid.spacing),
+                ti.Vector(source.position),
+                source.sad,
+                settings['sPri'],
+                settings['zAnn'],
+                settings['sAnn'],
+                settings['rInner'],
+                settings['rOuter'],
+                settings['zExp'],
+                settings['sExp'],
+                settings['kExp']
+            )
+            dose_grid_fluence = dose_grid_fluence_ti.to_numpy()
 
 
         # Calculate beam softening factor for dose grid voxels
@@ -645,41 +722,72 @@ class Conehead:
             1 - settings['softRatio'] *
             dose_grid_oad[dose_grid_oad < settings['softLimit']]
         )
-        f_soften_device = cuda.to_device(f_soften)
 
-
-        # Calculate beam softening factor for dose grid voxels
+        # Calculate horn factor for dose grid voxels
         print("Calculating horn factor...")
         f_horn = np.ones_like(dose_grid_oad, dtype=np.float32)
         f_horn += dose_grid_oad * settings['hornRatio']
-        f_horn_device = cuda.to_device(f_horn)
-
 
         # Calculate TERMA of dose grid voxels
         print("Calculating TERMA...")
         energy = np.array([np.float32(x) for x in settings['energy_weights'].keys()], dtype=np.float32)
         energy_weights = np.array([np.float32(x) for x in settings['energy_weights'].values()], dtype=np.float32)
         mu_w = mu_water(energy)
-        dose_grid_terma = np.zeros_like(dose_grid_densities, dtype=np.float32)
-        dose_grid_terma_device = cuda.to_device(dose_grid_terma)
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_fluence.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_fluence.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_fluence.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_terma[blockspergrid, threadsperblock](
-            dose_grid_terma_device,
-            dose_grid_blocked_device,
-            dose_grid_fluence_device,
-            dose_grid_d_eff_device,
-            cuda.to_device(self.dose_grid.size),
-            cuda.to_device(energy),
-            cuda.to_device(energy_weights),
-            cuda.to_device(mu_w),
-            f_soften_device,
-            f_horn_device
-        )
-        dose_grid_terma = dose_grid_terma_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_terma_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
+            dose_grid_blocked_device = cuda.to_device(dose_grid_blocked)
+            dose_grid_fluence_device = cuda.to_device(dose_grid_fluence)
+            dose_grid_d_eff_device = cuda.to_device(dose_grid_d_eff)
+            f_soften_device = cuda.to_device(f_soften)
+            f_horn_device = cuda.to_device(f_horn)
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(dose_grid_fluence.shape[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(dose_grid_fluence.shape[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(dose_grid_fluence.shape[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_terma[blockspergrid, threadsperblock](
+                dose_grid_terma_device,
+                dose_grid_blocked_device,
+                dose_grid_fluence_device,
+                dose_grid_d_eff_device,
+                cuda.to_device(self.dose_grid.size),
+                cuda.to_device(energy),
+                cuda.to_device(energy_weights),
+                cuda.to_device(mu_w),
+                f_soften_device,
+                f_horn_device
+            )
+            dose_grid_terma = dose_grid_terma_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_terma_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_blocked_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_blocked_ti.from_numpy(dose_grid_blocked)
+            dose_grid_fluence_ti = ti.field(dtype=ti.f32, shape=dose_grid_fluence.shape)
+            dose_grid_fluence_ti.from_numpy(dose_grid_fluence)
+            dose_grid_d_eff_ti = ti.field(dtype=ti.f32, shape=dose_grid_d_eff.shape)
+            dose_grid_d_eff_ti.from_numpy(dose_grid_d_eff)
+            energy_ti = ti.field(dtype=ti.f32, shape=energy.shape)
+            energy_ti.from_numpy(energy)
+            energy_weights_ti = ti.field(dtype=ti.f32, shape=energy_weights.shape)
+            energy_weights_ti.from_numpy(energy_weights)
+            mu_w_ti = ti.field(dtype=ti.f32, shape=mu_w.shape)
+            mu_w_ti.from_numpy(mu_w.astype(np.float32))
+            f_soften_ti = ti.field(dtype=ti.f32, shape=f_soften.shape)
+            f_soften_ti.from_numpy(f_soften)
+            f_horn_ti = ti.field(dtype=ti.f32, shape=f_horn.shape)
+            f_horn_ti.from_numpy(f_horn)
+            tk.terma_kernel(
+                dose_grid_terma_ti,
+                dose_grid_blocked_ti,
+                dose_grid_fluence_ti,
+                dose_grid_d_eff_ti,
+                energy_ti,
+                energy_weights_ti,
+                mu_w_ti,
+                f_soften_ti,
+                f_horn_ti
+            )
+            dose_grid_terma = dose_grid_terma_ti.to_numpy()
 
 
         print("Building Polyenergetic Kernel...")
@@ -718,59 +826,79 @@ class Conehead:
 
 
         print("Calculating dose...")
-        dose_grid_dose = np.zeros_like(dose_grid_densities, dtype=np.float32)
-        dose_grid_dose_device = cuda.to_device(dose_grid_dose)
-        threadsperblock = (8, 8, 8)
-        blockspergrid_x = math.ceil(dose_grid_dose.shape[0] / threadsperblock[0])
-        blockspergrid_y = math.ceil(dose_grid_dose.shape[1] / threadsperblock[1])
-        blockspergrid_z = math.ceil(dose_grid_dose.shape[2] / threadsperblock[2])
-        blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
-        cuda_dose[blockspergrid, threadsperblock](
-            dose_grid_dose_device,
-            cuda.to_device(self.dose_grid.spacing),
-            cuda.to_device(self.dose_grid.size),
-            dose_grid_terma_device,
-            cuda.to_device(kernel_thetas),
-            cuda.to_device(kernel_phis),
-            cuda.to_device(kernel_poly.kernel_cum),
-            cuda.to_device(source.transform)
-        )
-        dose_grid_dose = dose_grid_dose_device.copy_to_host()
+        if cuda.is_available():
+            dose_grid_dose_device = cuda.to_device(np.zeros_like(dose_grid_densities, dtype=np.float32))
+            dose_grid_terma_device = cuda.to_device(dose_grid_terma)
+            threadsperblock = (8, 8, 8)
+            blockspergrid_x = math.ceil(dose_grid_dose.shape[0] / threadsperblock[0])
+            blockspergrid_y = math.ceil(dose_grid_dose.shape[1] / threadsperblock[1])
+            blockspergrid_z = math.ceil(dose_grid_dose.shape[2] / threadsperblock[2])
+            blockspergrid = (blockspergrid_x, blockspergrid_y, blockspergrid_z)
+            cuda_dose[blockspergrid, threadsperblock](
+                dose_grid_dose_device,
+                cuda.to_device(self.dose_grid.spacing),
+                cuda.to_device(self.dose_grid.size),
+                dose_grid_terma_device,
+                cuda.to_device(kernel_thetas),
+                cuda.to_device(kernel_phis),
+                cuda.to_device(kernel_poly.kernel_cum),
+                cuda.to_device(source.transform)
+            )
+            dose_grid_dose = dose_grid_dose_device.copy_to_host()
+        elif TAICHI_AVAILABLE:
+            dose_grid_dose_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_terma_ti = ti.field(dtype=ti.f32, shape=dose_grid_densities.shape)
+            dose_grid_terma_ti.from_numpy(dose_grid_terma)
+            kernel_thetas_ti = ti.field(dtype=ti.f32, shape=kernel_thetas.shape)
+            kernel_thetas_ti.from_numpy(kernel_thetas)
+            kernel_phis_ti = ti.field(dtype=ti.f32, shape=kernel_phis.shape)
+            kernel_phis_ti.from_numpy(kernel_phis)
+            kernel_cum_ti = ti.field(dtype=ti.f32, shape=kernel_poly.kernel_cum.shape)
+            kernel_cum_ti.from_numpy(kernel_poly.kernel_cum.astype(np.float32))
+            tk.dose_kernel(
+                dose_grid_dose_ti,
+                ti.Vector(self.dose_grid.spacing),
+                ti.Vector(self.dose_grid.size),
+                dose_grid_terma_ti,
+                kernel_thetas_ti,
+                kernel_phis_ti,
+                kernel_cum_ti
+            )
+            dose_grid_dose = dose_grid_dose_ti.to_numpy()
 
+        self.dose_grid_blocked = dose_grid_blocked
+        self.dose_grid_densities = dose_grid_densities
+        self.dose_grid_d_eff = dose_grid_d_eff
+        self.dose_grid_oad = dose_grid_oad
+        self.dose_grid_fluence = dose_grid_fluence
+        self.dose_grid_terma = dose_grid_terma
+        self.dose_grid_dose = dose_grid_dose
 
-
-
-
-
-
-
-
-        index = 100
-
-        fig, ax = plt.subplots(3, 3, figsize=[12, 12])
-        ax[0, 0].imshow(dose_grid_blocked[:, 10, :])
-        ax[0, 0].set_title("Hit test")
-        ax[0, 1].imshow(dose_grid_d_eff[index, :, :])
-        ax[0, 1].set_title("d_eff")
-        ax[0, 2].imshow(dose_grid_oad[index, :, :])
-        ax[0, 2].set_title("OAD")
-        ax[1, 0].imshow(dose_grid_fluence[index, :, :])
-        ax[1, 0].set_title("Fluence")
-        ax[1, 1].imshow(f_soften[index, :, :])
-        ax[1, 1].set_title("Beam softening")
-        ax[1, 2].imshow(f_horn[index, :, :])
-        ax[1, 2].set_title("Horn factor")
-        ax[2, 0].imshow(dose_grid_terma[index, :, :])
-        ax[2, 0].set_title("TERMA")
-        ax[2, 1].imshow(dose_grid_dose[index, :, :])
-        ax[2, 1].set_title("Dose")
-        ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_fluence[index, :, index] / np.max(dose_grid_fluence[index, :, index]) * 100, label="Fluence")
-        ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_terma[index, :, index] / np.max(dose_grid_terma[index, :, index]) * 100, label="TERMA")
-        ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_dose[index, :, index] / np.max(dose_grid_dose[index, :, index]) * 100, label="Dose")
-        ax[2, 2].set_title("Dose")
-        ax[2, 2].legend()
-        plt.tight_layout()
-        plt.show()
+        # index = self.dose_grid.size[0] // 2
+        # fig, ax = plt.subplots(3, 3, figsize=[12, 12])
+        # ax[0, 0].imshow(dose_grid_blocked[:, self.dose_grid.size[1] // 2, :])
+        # ax[0, 0].set_title("Hit test")
+        # ax[0, 1].imshow(dose_grid_d_eff[index, :, :])
+        # ax[0, 1].set_title("d_eff")
+        # ax[0, 2].imshow(dose_grid_oad[index, :, :])
+        # ax[0, 2].set_title("OAD")
+        # ax[1, 0].imshow(dose_grid_fluence[index, :, :])
+        # ax[1, 0].set_title("Fluence")
+        # ax[1, 1].imshow(f_soften[index, :, :])
+        # ax[1, 1].set_title("Beam softening")
+        # ax[1, 2].imshow(f_horn[index, :, :])
+        # ax[1, 2].set_title("Horn factor")
+        # ax[2, 0].imshow(dose_grid_terma[index, :, :])
+        # ax[2, 0].set_title("TERMA")
+        # ax[2, 1].imshow(dose_grid_dose[index, :, :])
+        # ax[2, 1].set_title("Dose")
+        # ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_fluence[index, :, index % self.dose_grid.size[2]] / np.max(dose_grid_fluence[index, :, index % self.dose_grid.size[2]]) * 100, label="Fluence")
+        # ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_terma[index, :, index % self.dose_grid.size[2]] / np.max(dose_grid_terma[index, :, index % self.dose_grid.size[2]]) * 100, label="TERMA")
+        # ax[2, 2].plot(np.linspace(self.dose_grid.origin[1], self.dose_grid.origin[1] + self.dose_grid.size[1] * self.dose_grid.spacing[1], self.dose_grid.size[1]), dose_grid_dose[index, :, index % self.dose_grid.size[2]] / np.max(dose_grid_dose[index, :, index % self.dose_grid.size[2]]) * 100, label="Dose")
+        # ax[2, 2].set_title("Dose")
+        # ax[2, 2].legend()
+        # plt.tight_layout()
+        # plt.show()
 
 
 

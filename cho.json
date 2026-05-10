@@ -1,0 +1,2193 @@
+{
+  "file name" : "cho.pdf",
+  "number of pages" : 11,
+  "author" : null,
+  "title" : "",
+  "creation date" : "D:20121224234548+09'00'",
+  "modification date" : "D:20121226181518+08'00'",
+  "kids" : [ {
+    "type" : "paragraph",
+    "id" : 27,
+    "page number" : 1,
+    "bounding box" : [ 43.654, 749.962, 401.774, 765.518 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012, pp. 2073∼2083"
+  }, {
+    "type" : "heading",
+    "id" : 28,
+    "level" : "Doctitle",
+    "page number" : 1,
+    "bounding box" : [ 52.847, 670.377, 544.817, 703.086 ],
+    "heading level" : 1,
+    "font" : "CMSSBX10",
+    "font size" : 14.346,
+    "text color" : "[0.0]",
+    "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm for a Radiation Treatment Planning System"
+  }, {
+    "type" : "paragraph",
+    "id" : 29,
+    "page number" : 1,
+    "bounding box" : [ 225.778, 641.485, 371.265, 654.156 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Woong Cho and Tae-Suk Suh∗"
+  }, {
+    "type" : "paragraph",
+    "id" : 30,
+    "page number" : 1,
+    "bounding box" : [ 115.449, 618.501, 482.105, 637.931 ],
+    "font" : "CMTI9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Department of Biomedical Engineering and Research Institute of Biomedical Engineering, The Catholic University of Korea, Seoul 137-701, Korea"
+  }, {
+    "type" : "paragraph",
+    "id" : 31,
+    "page number" : 1,
+    "bounding box" : [ 257.665, 594.463, 339.879, 606.608 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Jeong-Hoon Park"
+  }, {
+    "type" : "paragraph",
+    "id" : 32,
+    "page number" : 1,
+    "bounding box" : [ 145.867, 581.417, 451.671, 590.383 ],
+    "font" : "CMTI9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Proton Therapy Center, National Cancer Center, Goyang 410-769, Korea"
+  }, {
+    "type" : "paragraph",
+    "id" : 33,
+    "page number" : 1,
+    "bounding box" : [ 277.325, 557.375, 320.21, 569.52 ],
+    "font" : "CMCSC10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Lei Xing"
+  }, {
+    "type" : "paragraph",
+    "id" : 34,
+    "page number" : 1,
+    "bounding box" : [ 103.833, 544.33, 493.728, 553.296 ],
+    "font" : "CMTI9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Department of Radiation Oncology, Stanford University, Stanford, California 94305-5304, USA"
+  }, {
+    "type" : "paragraph",
+    "id" : 35,
+    "page number" : 1,
+    "bounding box" : [ 262.954, 520.288, 334.586, 532.433 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Jeong-Woo Lee"
+  }, {
+    "type" : "paragraph",
+    "id" : 36,
+    "page number" : 1,
+    "bounding box" : [ 71.401, 496.778, 526.165, 516.208 ],
+    "font" : "CMTI9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Research Institute of Health Science and College of Health Science, Korea University, Seoul 136-703, Korea and Department of Radiation Oncology, Konkuk University Medical Center, Seoul 143-729, Korea"
+  }, {
+    "type" : "paragraph",
+    "id" : 37,
+    "page number" : 1,
+    "bounding box" : [ 245.063, 477.815, 352.476, 486.781 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "(Received 4 October 2012)"
+  }, {
+    "type" : "paragraph",
+    "id" : 38,
+    "page number" : 1,
+    "bounding box" : [ 100.343, 229.618, 497.177, 458.314 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "A collapsed cone convolution algorithm was applied to a treatment planning system for the calculation of dose distributions. The distribution of beam ﬂuences was determined using a threesource model by considering the source strengths of the primary beam, the beam scattered from the primary collimators, and an extra beam scattered from extra structures in the gantry head of the radiotherapy treatment machine. The distribution of the total energy released per unit mass (TERMA) was calculated from the distribution of the ﬂuence by considering several physical eﬀects such as the emission of poly-energetic photon spectra, the attenuation of the beam ﬂuence in a medium, the horn eﬀect, the beam-softening eﬀect, and beam transmission through collimators or multi-leaf collimators. The distribution of the doses was calculated by using the convolution of the distribution of the TERMA and the poly-energetic kernel. The distribution of the kernel was approximated to several tens of collapsed cone lines to express the energies transferred by the electrons that originated from the interactions between the photons and the medium. The implemented algorithm was validated by comparing the calculated percentage depth doses (PDDs) and dose proﬁles with the measured PDDs and relevant proﬁles. In addition, the dose distribution for an irregular-shaped radiation ﬁeld was veriﬁed by comparing the calculated doses with the measured doses obtained via EDR2 ﬁlm dosimetry and with the calculated doses obtained using a diﬀerent treatment planning system based on the pencil beam algorithm (Eclipse, Varian, Palo Alto, USA). The majority of the calculated doses for the PDDs, the proﬁles, and the irregular-shaped ﬁeld showed good agreement with the measured doses to within a 2% dose diﬀerence, except in the build-up regions. The implemented algorithm was proven to be eﬃcient and accurate for clinical purposes in radiation therapy, and it was found to be easily implementable in treatment planning systems."
+  }, {
+    "type" : "paragraph",
+    "id" : 39,
+    "page number" : 1,
+    "bounding box" : [ 100.347, 191.07, 490.048, 217.969 ],
+    "font" : "CMR8",
+    "font size" : 7.97,
+    "text color" : "[0.0]",
+    "content" : "PACS numbers: 87.17.Aa, 87.53.Kn, 87.53.Tf Keywords: Radiation dose calculation, Radiation treatment planning system, Collapsed cone convolution DOI: 10.3938/jkps.61.2073"
+  }, {
+    "type" : "heading",
+    "id" : 40,
+    "level" : "Subtitle",
+    "page number" : 1,
+    "bounding box" : [ 112.908, 157.279, 218.187, 169.195 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "I. INTRODUCTION"
+  }, {
+    "type" : "paragraph",
+    "id" : 41,
+    "page number" : 1,
+    "bounding box" : [ 43.655, 102.602, 287.44, 137.662 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Radiation treatment planning (RTP) systems have recently become essential for performing radiation therapy. With the RTP system, it is possible for planners to"
+  }, {
+    "type" : "paragraph",
+    "id" : 43,
+    "page number" : 1,
+    "bounding box" : [ 43.654, 76.722, 253.15, 87.088 ],
+    "font" : "CMR8",
+    "font size" : 7.97,
+    "text color" : "[0.0]",
+    "content" : "∗E-mail: suhsanta@catholic.ac.kr; Fax: +82-2-2258-7506"
+  }, {
+    "type" : "paragraph",
+    "id" : 45,
+    "level" : "1",
+    "page number" : 1,
+    "bounding box" : [ 286.484, 64.657, 311.064, 73.623 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "-2073-"
+  }, {
+    "type" : "paragraph",
+    "id" : 44,
+    "page number" : 1,
+    "bounding box" : [ 310.11, 88.535, 553.934, 169.424 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "perform a series of tasks with respect to radiation therapy, such as loading patient images, contouring targets and important organs in the human body, simulating the setup of radiation treatment, calculating dose distributions, and verifying radiation treatment plans [1]. One of the most important components of the RTP system is the algorithm used to calculate the distributions of ra-"
+  }, {
+    "type" : "header",
+    "id" : 46,
+    "page number" : 2,
+    "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 11,
+      "page number" : 2,
+      "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "-2074- Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012"
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 47,
+    "page number" : 2,
+    "bounding box" : [ 43.654, 697.552, 287.429, 744.069 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "diation doses in the patient because the prognostication of accurate doses can enhance the success rate of cancer treatment and ensure improved safety in the usage of radiation on the patients."
+  }, {
+    "type" : "paragraph",
+    "id" : 48,
+    "page number" : 2,
+    "bounding box" : [ 43.654, 468.403, 287.488, 698.239 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "In general, the algorithms for the calculation of dose distributions are based on actual geometric information for the treatment machines and on a considerable number of measured dosimetric data to reproduce identical treatment conditions and to prognosticate actual doses delivered to the patients. A Monte Carlo simulation is one of the most accurate approaches that can satisfy the above mentioned requirements; however, to obtain dose distributions, the use of such a simulation requires computational times that are too long. For this reason, most RTP systems have adopted the use of semi-analytical algorithms, instead of using the Monte Carlo simulation, for dose calculations. These semi-analytical algorithms use several approximations and fudge factors to simplify the entire physical process of generating doses and to enhance the speed of dose calculations, although this can lead to a loss of accuracy in dose distributions [2]. Nevertheless, for clinical purposes, the agreement of dose distributions between actual doses and calculated doses should lie within 2% diﬀerence in RTP systems [3]."
+  }, {
+    "type" : "paragraph",
+    "id" : 49,
+    "page number" : 2,
+    "bounding box" : [ 43.654, 204.882, 287.469, 469.09 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The semi-analytical algorithm simulates the process of dose generation by using approximated models of energy transfer from high-speed electrons originating from the interactions of photons with a medium [4]. A convolution/superposition model is generally used for the calculations, and the process of generating the radiation doses can be considered to consist of the following two steps: First, the photons are transmitted to the medium, and segmented voxels in the medium, which are conﬁned within a small volume, are made to interact with the photons. The photons lose their energies, and these lost energies are transferred to and deposited in the conﬁned volumes in the medium. These energies are together termed as “TERMA”, which is deﬁned as the ‘total energy released per unit mass’. In the second step, the interactions in the small medium volume produce high-speed electrons that traverse in all directions while transferring their energies to nearby voxels. The accumulation of all transferred energies in the voxels is referred to as the “kernel”. The total doses deposited in the medium can subsequently be expressed via the convolution of the distribution of the TERMA and the kernel."
+  }, {
+    "type" : "paragraph",
+    "id" : 50,
+    "page number" : 2,
+    "bounding box" : [ 43.654, 78.85, 287.478, 205.569 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Several studies have focused on improving the convolution/superposition algorithms used in RTP systems. Mohan et al. and Ahnesjo et al. introduced the diﬀerential pencil beam model using simulated poly-energetic kernels from Monte Carlo simulations [5,6]. Mohan and Chui, Boyer et al., and Miften et al. used fast Fourier transforms to enhance the computational speed of the convolution process [7–9]; however, certain limitations in the process restricted the accuracy of the doses in heterogeneous media. Two- or three-beam source models were added to the convolution/superposition algorithm to en-"
+  }, {
+    "type" : "paragraph",
+    "id" : 51,
+    "page number" : 2,
+    "bounding box" : [ 310.114, 663.16, 553.939, 744.049 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "hance the accuracy of dose distributions in the penumbra region of lateral dose proﬁles [10–12]. Liu et al. considered several physical phenomena, such as the eﬀect of air gaps, kernel tilting to account for beam divergence, and beam hardening due to beam modiﬁer devices, in their attempt to improve the accuracy of dose distributions [11,13]."
+  }, {
+    "type" : "paragraph",
+    "id" : 52,
+    "page number" : 2,
+    "bounding box" : [ 310.104, 434.011, 553.939, 663.847 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The collapsed cone convolution (CCC) algorithm is one of the advanced convolution/superposition algorithms used in RTP systems. This algorithm was ﬁrst introduced by Ahnesjo [14]. This algorithm can reduce the computational time of a convolution process without any loss of accuracy for the doses. In the algorithm, the kernel is assumed to be divided into several tens of collapsed cones originating from a centric voxel with a TERMA value in all three spatial dimensions. All kernel values are assumed to be deposited along the axis of each cone rather than distributed over the entire volume of the cone. This approximation can reduce the complexity of the calculation for full 3D volumes from N × N × N (the number of voxels along the X, Y , and Z axes, respectively) to M (=number of cone lines) × N (=number of voxels along a given axis). Furthermore, the use of this algorithm can ensure a more accurate dose distribution in a heterogeneous medium because each cone axis can be used to calculate the eﬀective path-length by considering the variations in the density of the medium."
+  }, {
+    "type" : "paragraph",
+    "id" : 53,
+    "page number" : 2,
+    "bounding box" : [ 310.114, 285.064, 553.929, 434.698 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Several studies have reported the limitations of the CCC algorithm [15–17]. Using tabulated kernels instead of actual simulated kernels can produce dose errors because the algorithm could not accurately estimate the properties of the traversed electrons in an actual photon spectrum. The discretization of CT images can also lead to dose errors when the voxel size is not suﬃciently small. The size of the voxels can signiﬁcantly aﬀect the kernel properties, particularly at the center of the kernel, because most of the energy transferred in the kernels is deposited at the center. The use of an accumulative kernel instead of a diﬀerential kernel was one of the solutions that were used to address this issue [18]."
+  }, {
+    "type" : "paragraph",
+    "id" : 54,
+    "page number" : 2,
+    "bounding box" : [ 310.114, 147.574, 553.929, 285.751 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Previous studies have focused on one or more of the above-mentioned issues in the implementation and the use of the CCC algorithm. However, the eﬃcient functioning of RTP systems requires an integrated solution to all the above-mentioned issues. In this study, the collapsed cone convolution algorithm was implemented practically for an RTP system by considering several physical properties. Each physical property was modeled step by step. The validation of the implemented algorithm was performed by comparing the calculated data with the measured data obtained using a clinical linear accelerator."
+  }, {
+    "type" : "header",
+    "id" : 55,
+    "page number" : 3,
+    "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 12,
+      "page number" : 3,
+      "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm · · · – Woong Cho et al. -2075-"
+    } ]
+  }, {
+    "type" : "image",
+    "id" : 56,
+    "page number" : 3,
+    "bounding box" : [ 45.071, 597.425, 286.29, 744.376 ],
+    "source" : "cho_images/imageFile1.png"
+  }, {
+    "type" : "caption",
+    "id" : 57,
+    "page number" : 3,
+    "bounding box" : [ 43.65, 547.668, 287.42, 588.02 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 1. (Color online) Global (“patient”) coordinates and beam coordinates: Xg, Yg, and Zg indicate the axes in global coordinates, and Xb, Yb, and Zb indicate the corresponding axes in beam coordinates."
+  }, {
+    "type" : "paragraph",
+    "id" : 61,
+    "page number" : 3,
+    "bounding box" : [ 310.113, 548.602, 553.928, 744.066 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "and the position of the isocenter is important, because most radiation treatments frequently use multiple beams with separate setup conditions for each beam. The coordinates for the TERMA distributions or dose distributions in a 3D volume can be deﬁned using the coordinates of the CT images, which are the so-called global coordinates. However, the coordinates of the photon ﬂuences from each beam need to be deﬁned by using a diﬀerent set of coordinates, i.e., the so-called beam coordinates, because the distribution of the photon ﬂuence must be calculated for each beam. Thus, two inter-transformable coordinate systems are required to eﬃciently calculate the photon ﬂuence of each beam. The beam coordinates can be transformed to the global coordinates by using a translation matrix for the shifted beam isocenter and a rotation matrix for the gantry, collimator, and couch angle as"
+  }, {
+    "type" : "heading",
+    "id" : 58,
+    "level" : "Subtitle",
+    "page number" : 3,
+    "bounding box" : [ 76.496, 515.541, 254.584, 527.457 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "II. MATERIALS AND METHODS"
+  }, {
+    "type" : "heading",
+    "id" : 59,
+    "level" : "Subtitle",
+    "page number" : 3,
+    "bounding box" : [ 67.789, 489.722, 223.717, 498.688 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "1. Transformation of Coordinates"
+  }, {
+    "type" : "paragraph",
+    "id" : 60,
+    "page number" : 3,
+    "bounding box" : [ 43.653, 451.254, 287.438, 474.856 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Considering the actual beam geometry parameters such as gantry angles, collimator angles, couch angles,"
+  }, {
+    "type" : "paragraph",
+    "id" : 67,
+    "page number" : 3,
+    "bounding box" : [ 107.795, 386.426, 509.145, 417.102 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "cosθ · cosϕ −cosφ · sinϕ + sinφ · sinθ · cosϕ sinφ · sinϕ + cosφ · sinϕ + cosφ · sinθ · cosϕ cosθ · sinϕ cosφ · cosϕ + sinφ · sinθ · sinϕ −sinφ · cosϕ + cosφ · sinθ · sinϕ"
+  }, {
+    "type" : "paragraph",
+    "id" : 63,
+    "page number" : 3,
+    "bounding box" : [ 57.827, 374.381, 64.472, 416.216 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎡ ⎣"
+  }, {
+    "type" : "paragraph",
+    "id" : 65,
+    "page number" : 3,
+    "bounding box" : [ 74.798, 374.381, 107.795, 416.216 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎤ ⎦ = ⎡"
+  }, {
+    "type" : "paragraph",
+    "id" : 69,
+    "page number" : 3,
+    "bounding box" : [ 509.115, 374.381, 515.76, 416.216 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎤ ⎦"
+  }, {
+    "type" : "paragraph",
+    "id" : 70,
+    "page number" : 3,
+    "bounding box" : [ 517.414, 374.381, 524.06, 416.216 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎡ ⎣"
+  }, {
+    "type" : "paragraph",
+    "id" : 72,
+    "page number" : 3,
+    "bounding box" : [ 533.766, 374.381, 540.411, 416.216 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎤ ⎦"
+  }, {
+    "type" : "paragraph",
+    "id" : 64,
+    "page number" : 3,
+    "bounding box" : [ 64.472, 381.297, 74.047, 414.92 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "xg yg zg"
+  }, {
+    "type" : "paragraph",
+    "id" : 71,
+    "page number" : 3,
+    "bounding box" : [ 524.06, 381.297, 533.265, 414.92 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "xb yb zb"
+  }, {
+    "type" : "paragraph",
+    "id" : 66,
+    "page number" : 3,
+    "bounding box" : [ 101.15, 374.381, 107.795, 398.282 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎣"
+  }, {
+    "type" : "paragraph",
+    "id" : 68,
+    "page number" : 3,
+    "bounding box" : [ 117.978, 374.969, 434.871, 394.187 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "−sinθ sinφ · cosθ cosφ · cosθ"
+  }, {
+    "type" : "paragraph",
+    "id" : 76,
+    "page number" : 3,
+    "bounding box" : [ 125.808, 334.53, 136.877, 376.365 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎤ ⎦."
+  }, {
+    "type" : "paragraph",
+    "id" : 74,
+    "page number" : 3,
+    "bounding box" : [ 110.548, 334.529, 117.193, 376.364 ],
+    "font" : "CMEX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "⎡ ⎣"
+  }, {
+    "type" : "list",
+    "id" : 75,
+    "level" : "2",
+    "page number" : 3,
+    "bounding box" : [ 117.193, 341.446, 125.311, 375.068 ],
+    "numbering style" : "english letters",
+    "number of list items" : 3,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 3,
+      "bounding box" : [ 117.193, 364.36, 125.311, 375.068 ],
+      "font" : "CMMI10",
+      "font size" : 9.963,
+      "text color" : "[0.0]",
+      "content" : "tx",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 3,
+      "bounding box" : [ 117.308, 352.903, 124.944, 363.612 ],
+      "font" : "CMMI10",
+      "font size" : 9.963,
+      "text color" : "[0.0]",
+      "content" : "ty",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 3,
+      "bounding box" : [ 117.407, 341.446, 124.813, 352.155 ],
+      "font" : "CMMI10",
+      "font size" : 9.963,
+      "text color" : "[0.0]",
+      "content" : "tz",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 73,
+    "page number" : 3,
+    "bounding box" : [ 101.142, 346.375, 108.894, 363.661 ],
+    "font" : "CMSY10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "−"
+  }, {
+    "type" : "paragraph",
+    "id" : 78,
+    "page number" : 3,
+    "bounding box" : [ 43.648, 231.818, 287.463, 301.25 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, (tx,ty,tz) denotes a displacement vector located between the origin of the beam coordinates and the isocenter of the global coordinates; φ, θ, and ϕ denote rotation angles with reference to the x-axis, y-axis, and z-axis, respectively. Figure 1 illustrates the relation between the global and the beam coordinates."
+  }, {
+    "type" : "heading",
+    "id" : 79,
+    "level" : "Subtitle",
+    "page number" : 3,
+    "bounding box" : [ 67.789, 193.261, 237.022, 202.228 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "2. Determination of Photon Fluence"
+  }, {
+    "type" : "paragraph",
+    "id" : 80,
+    "page number" : 3,
+    "bounding box" : [ 43.653, 74.592, 287.477, 178.396 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The beam source model should ensure dose accuracy for the penumbra region of the lateral dose proﬁles, along with the accuracy of the photon ﬂuence at various radiation ﬁeld sizes. Using a single-source model to ensure good agreement between the calculated and the measured doses is diﬃcult because the photon ﬂuence scattered from a gantry head in a linear accelerator can signiﬁcantly aﬀect the entire distribution of the photon ﬂuence, which in turn can aﬀect the dose distribution. In"
+  }, {
+    "type" : "paragraph",
+    "id" : 81,
+    "page number" : 3,
+    "bounding box" : [ 310.103, 94.334, 553.918, 301.25 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "this study, we implemented a three-source model suggested by Yang et al. to consider all of the scattered photon ﬂuences on a cross-plane perpendicular to the central axis [12]. Our previous study successfully implemented this model to ﬂattening ﬁlter free beams [19]. In the model, the primary photon beam was modeled as a point source, and the scattered photon source accounting for ﬂuence from the primary collimators in the gantry head was modeled as a disk-shaped source with constant strength. The extra scattered photon source accounting for the ﬂuence from other structures in the gantry head, particularly from the ﬂattening ﬁlters, was modeled as a conical shape for which the beam strength exponentially decreased along an oﬀ-axis distance. The ﬂuence value at an arbitrary point (xb,yb,zb) given in beam coordinates can be calculated by integrating all the source strengths for the back-projected areas, which extend from the point to the source planes:"
+  }, {
+    "type" : "header",
+    "id" : 82,
+    "page number" : 4,
+    "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 13,
+      "page number" : 4,
+      "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "-2076- Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012"
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 86,
+    "page number" : 4,
+    "bounding box" : [ 267.987, 717.965, 271.955, 724.94 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "2"
+  }, {
+    "type" : "paragraph",
+    "id" : 90,
+    "page number" : 4,
+    "bounding box" : [ 480.26, 717.965, 484.228, 724.94 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "2"
+  }, {
+    "type" : "paragraph",
+    "id" : 84,
+    "page number" : 4,
+    "bounding box" : [ 218.118, 697.655, 258.957, 724.126 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "SAD SAD + zb"
+  }, {
+    "type" : "paragraph",
+    "id" : 88,
+    "page number" : 4,
+    "bounding box" : [ 405.216, 691.329, 471.232, 724.125 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "SAD − zsp SAD + zb − zsp"
+  }, {
+    "type" : "paragraph",
+    "id" : 83,
+    "page number" : 4,
+    "bounding box" : [ 57.827, 698.163, 207.378, 717.381 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Fluence(xb,yb,zb) = Cp · dAp ·"
+  }, {
+    "type" : "paragraph",
+    "id" : 87,
+    "page number" : 4,
+    "bounding box" : [ 274.67, 698.162, 394.476, 717.38 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "· δ(rp) + Ωsp(rsp) · dAsp ·"
+  }, {
+    "type" : "paragraph",
+    "id" : 91,
+    "page number" : 4,
+    "bounding box" : [ 486.943, 698.162, 517.34, 717.38 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "· δ(rsp)"
+  }, {
+    "type" : "paragraph",
+    "id" : 98,
+    "page number" : 4,
+    "bounding box" : [ 372.655, 687.82, 376.623, 694.794 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "2"
+  }, {
+    "type" : "paragraph",
+    "id" : 96,
+    "page number" : 4,
+    "bounding box" : [ 297.052, 661.182, 362.845, 693.979 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "SAD − zsf SAD + zb − zsf"
+  }, {
+    "type" : "paragraph",
+    "id" : 93,
+    "page number" : 4,
+    "bounding box" : [ 176.814, 667.509, 191.58, 691.795 ],
+    "font" : "CMMI7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "Csf rsf"
+  }, {
+    "type" : "paragraph",
+    "id" : 99,
+    "page number" : 4,
+    "bounding box" : [ 159.845, 652.155, 413.064, 687.234 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "· δ(rsf), where Ωsp = Csp if R01 < rsp < R02"
+  }, {
+    "type" : "paragraph",
+    "id" : 95,
+    "page number" : 4,
+    "bounding box" : [ 195.717, 668.016, 286.311, 687.234 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "exp(−k · rsf) · dAsf ·"
+  }, {
+    "type" : "paragraph",
+    "id" : 92,
+    "level" : "3",
+    "page number" : 4,
+    "bounding box" : [ 154.587, 675.087, 162.338, 687.232 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "+"
+  }, {
+    "type" : "paragraph",
+    "id" : 100,
+    "page number" : 4,
+    "bounding box" : [ 191.352, 640.698, 553.892, 659.119 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Ωsp = 0 otherwise . (1)"
+  }, {
+    "type" : "image",
+    "id" : 102,
+    "page number" : 4,
+    "bounding box" : [ 45.071, 384.567, 286.141, 608.964 ],
+    "source" : "cho_images/imageFile2.png"
+  }, {
+    "type" : "caption",
+    "id" : 103,
+    "page number" : 4,
+    "bounding box" : [ 43.65, 334.806, 287.418, 375.162 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 2. (Color online) Calculation of the ﬂuence distribution through the block plane. A grid of 3 × 3 × 3 sub-voxels was used to evaluate the transmission factors at the aperture boundary on a block plane."
+  }, {
+    "type" : "paragraph",
+    "id" : 104,
+    "page number" : 4,
+    "bounding box" : [ 43.654, 284.281, 287.429, 308.409 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, Cp denotes the primary source strength, Csp [cm−2] denotes the scattered source strength per unit"
+  }, {
+    "type" : "paragraph",
+    "id" : 105,
+    "page number" : 4,
+    "bounding box" : [ 43.654, 261.893, 287.429, 285.495 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "area from the primary collimator, and Csf [cm−1] denotes the scattered source strength per unit area from"
+  }, {
+    "type" : "paragraph",
+    "id" : 106,
+    "page number" : 4,
+    "bounding box" : [ 43.649, 238.979, 287.484, 262.581 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "other structures. R01 and R02 represent the inner radius and the outer radius of the planar disk-shaped"
+  }, {
+    "type" : "paragraph",
+    "id" : 107,
+    "page number" : 4,
+    "bounding box" : [ 43.645, 101.492, 287.47, 239.666 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "source. The parameters rp, rsp, and rsf denote the back-projected oﬀ-axis distances on each source plane, and Ap, Asp, and Asf indicate the back-projected areas from an arbitrary point to each source plane through a block or a multi-leaf collimator (MLC) aperture. The term, SAD, denotes the distance from the primary source to the isocenter, and zsp and zsf indicate the distances from the source to each scattered source plane. Squared parentheses are used to indicate the decreasing intensity of the photon ﬂuence due to the beam divergence eﬀect. The δ(r) terms denote transmission factors to consider the passing rate of a beam through an MLC or a block."
+  }, {
+    "type" : "paragraph",
+    "id" : 108,
+    "page number" : 4,
+    "bounding box" : [ 43.651, 78.577, 287.429, 102.179 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Beam modiﬁers such as blocks or MLCs have been frequently used to control the shape of the beam to be"
+  }, {
+    "type" : "paragraph",
+    "id" : 109,
+    "page number" : 4,
+    "bounding box" : [ 310.112, 401.737, 553.93, 608.659 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "delivered to the treatment targets. The beam modiﬁers determine the distributions of the photon ﬂuences incident on the target areas in the patient. In order to consider the shaped ﬂuence, we assumed that a virtual block plane with a ﬁne grid was located at the reference position (at the isocenter) and that the binary value at each grid voxel was set to 1 (opened) or 0 (blocked). Hittests between the block plane and the line from a beam source to each voxel of interest were performed to determine the δ(r) value in Eq. (1). To consider partially blocked voxels at the boundary in the aperture of the beam modiﬁer, we divided each ﬂuence voxel into a 3 × 3 × 3 grid of sub-voxels, and we performed the hit-tests at each sub-voxel. The transmission factor (δ(r)) was deﬁned as the number of sub-voxels through which the beam “passed” from a total of 27 sub-voxels. Figure 2 illustrates the method used to calculate the beam ﬂuences transmitted through the beam modiﬁer."
+  }, {
+    "type" : "heading",
+    "id" : 110,
+    "level" : "Subtitle",
+    "page number" : 4,
+    "bounding box" : [ 334.246, 362.771, 471.876, 371.737 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "3. Deﬁning Photon Spectrum"
+  }, {
+    "type" : "paragraph",
+    "id" : 111,
+    "page number" : 4,
+    "bounding box" : [ 310.11, 264.983, 553.934, 345.873 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The X-ray beam from a medical linear accelerator is not a mono-energetic beam but a poly-energetic beam due to the bremsstrahlung interactions between accelerated electrons and the tungsten target. The distributions of 6 MV and 10 MV photon spectra are well known and are very similar to the log-normal Gaussian distribution. The spectrum can be expressed by using"
+  }, {
+    "type" : "paragraph",
+    "id" : 113,
+    "page number" : 4,
+    "bounding box" : [ 365.233, 231.146, 438.882, 257.969 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "1 √2πσE · exp −"
+  }, {
+    "type" : "paragraph",
+    "id" : 116,
+    "level" : "4",
+    "page number" : 4,
+    "bounding box" : [ 440.078, 232.254, 497.278, 257.967 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "(−lnE − µ)2 2σ2"
+  }, {
+    "type" : "paragraph",
+    "id" : 112,
+    "page number" : 4,
+    "bounding box" : [ 324.287, 239.09, 361.281, 251.234 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "W(E) ="
+  }, {
+    "type" : "paragraph",
+    "id" : 118,
+    "level" : "5",
+    "page number" : 4,
+    "bounding box" : [ 507.97, 239.089, 553.9, 251.233 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : ". (2)"
+  }, {
+    "type" : "paragraph",
+    "id" : 119,
+    "page number" : 4,
+    "bounding box" : [ 310.115, 179.221, 553.91, 225.738 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, µ denotes the mean energy, σ denotes the standard deviation of the spectrum. A weighting of the beam ﬂuence at energy E was used to calculate the poly-energetic TERMA and the poly-energetic kernel terms."
+  }, {
+    "type" : "heading",
+    "id" : 120,
+    "level" : "Subtitle",
+    "page number" : 4,
+    "bounding box" : [ 334.246, 140.251, 534.711, 149.217 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "4. Calculation of the TERMA Distribution"
+  }, {
+    "type" : "paragraph",
+    "id" : 121,
+    "page number" : 4,
+    "bounding box" : [ 310.11, 78.579, 553.905, 125.096 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The ﬂuence passing through a block or a MLC traverses into a medium (patient) and is attenuated due to photon-medium interactions such as photoelectric effects, Compton scattering, and pair production. The"
+  }, {
+    "type" : "header",
+    "id" : 122,
+    "page number" : 5,
+    "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 14,
+      "page number" : 5,
+      "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm · · · – Woong Cho et al. -2077-"
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 123,
+    "page number" : 5,
+    "bounding box" : [ 43.654, 697.552, 287.478, 744.069 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMA is deﬁned as the temporally deposited energy from the photon-medium interactions before the production of high-speed electrons. Since the X-ray beams are polyenergetic, the attenuation of photons is a function"
+  }, {
+    "type" : "paragraph",
+    "id" : 124,
+    "page number" : 5,
+    "bounding box" : [ 310.114, 709.009, 553.909, 744.069 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "of the beam energy. The TERMA can, thus, be calculated by summing the monoenergetic TERMA with the photon spectral distribution:"
+  }, {
+    "type" : "paragraph",
+    "id" : 127,
+    "page number" : 5,
+    "bounding box" : [ 273.224, 643.991, 279.231, 667.523 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "µ ρ"
+  }, {
+    "type" : "paragraph",
+    "id" : 130,
+    "page number" : 5,
+    "bounding box" : [ 480.034, 643.991, 486.042, 667.523 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "µ ρ"
+  }, {
+    "type" : "paragraph",
+    "id" : 129,
+    "page number" : 5,
+    "bounding box" : [ 280.43, 643.752, 476.627, 662.971 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "(E) × fsoften(rOAD( Xb)) × deﬀ Xg × E ×"
+  }, {
+    "type" : "paragraph",
+    "id" : 132,
+    "page number" : 5,
+    "bounding box" : [ 487.24, 650.826, 502.922, 662.971 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "(E)"
+  }, {
+    "type" : "paragraph",
+    "id" : 126,
+    "page number" : 5,
+    "bounding box" : [ 57.827, 643.752, 272.028, 662.97 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAmono( Xg,E) = Fluence Xg × exp −"
+  }, {
+    "type" : "paragraph",
+    "id" : 134,
+    "page number" : 5,
+    "bounding box" : [ 168.208, 631.863, 186.476, 639.336 ],
+    "font" : "CMR5",
+    "font size" : 4.981,
+    "text color" : "[0.0]",
+    "content" : "Emax"
+  }, {
+    "type" : "paragraph",
+    "id" : 133,
+    "page number" : 5,
+    "bounding box" : [ 61.561, 618.303, 162.236, 631.199 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAspctrum( Xg) ="
+  }, {
+    "type" : "paragraph",
+    "id" : 136,
+    "page number" : 5,
+    "bounding box" : [ 188.635, 611.977, 553.892, 631.195 ],
+    "font" : "CMMI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "W(E) · TERMAmono( Xg,E). (3)"
+  }, {
+    "type" : "paragraph",
+    "id" : 135,
+    "page number" : 5,
+    "bounding box" : [ 169.432, 607.892, 185.751, 614.866 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "E=0"
+  }, {
+    "type" : "paragraph",
+    "id" : 138,
+    "page number" : 5,
+    "bounding box" : [ 43.648, 416.987, 287.445, 574.637 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, TERMAmono( Xg,E) denotes the TERMA at a point Xg at energy E, and µρ(E) denotes the attenuation coeﬃcient at energy E. The term Xg denotes a point (xg,yg,zg) that must be obtained by a transformation from the point (xb,yb,zb). The term rOAD( Xg) denotes the projected oﬀ-axis distance (OAD) to a reference plane including the isocenter. The parameter W(E) indicates the relative weight of the photon ﬂuence at energy E in the photon spectrum. It is noteworthy that the beam ﬂuence is also a function of energy; however, in despite of the greatly increased computational speed, the use of polyenergetic ﬂuences does not lead to any signiﬁcant improvements in the dose distributions."
+  }, {
+    "type" : "paragraph",
+    "id" : 140,
+    "page number" : 5,
+    "bounding box" : [ 43.652, 352.724, 287.448, 414.745 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The parameter deﬀ Xg denotes the eﬀective depth, and this was calculated via ray-tracing from the beam source to the point Xg. All voxels that were traversed by the beam line from the point to the beam source were extracted, and the path length in each voxel was cal-"
+  }, {
+    "type" : "paragraph",
+    "id" : 141,
+    "page number" : 5,
+    "bounding box" : [ 310.113, 539.58, 553.887, 574.64 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "culated. All of the path lengths along the beam lines were density-scaled and summed along the beam line as follows:"
+  }, {
+    "type" : "paragraph",
+    "id" : 142,
+    "page number" : 5,
+    "bounding box" : [ 324.29, 510.774, 349.419, 523.665 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "deﬀ ="
+  }, {
+    "type" : "paragraph",
+    "id" : 143,
+    "page number" : 5,
+    "bounding box" : [ 352.184, 524.334, 367.421, 531.806 ],
+    "font" : "CMR5",
+    "font size" : 4.981,
+    "text color" : "[0.0]",
+    "content" : "imax"
+  }, {
+    "type" : "paragraph",
+    "id" : 145,
+    "page number" : 5,
+    "bounding box" : [ 369.58, 504.447, 553.885, 523.665 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "l(i) × ρ(i). (4)"
+  }, {
+    "type" : "paragraph",
+    "id" : 144,
+    "page number" : 5,
+    "bounding box" : [ 352.231, 500.015, 367.376, 507.487 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "i=i0"
+  }, {
+    "type" : "paragraph",
+    "id" : 146,
+    "page number" : 5,
+    "bounding box" : [ 310.101, 446.043, 553.925, 492.561 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, l(i) denotes the path length in the i-th voxel and ρ denotes the voxel density. The density of each voxel can be determined from the corresponding Hounsﬁeld Unit (HU) values obtained from the CT images."
+  }, {
+    "type" : "paragraph",
+    "id" : 147,
+    "page number" : 5,
+    "bounding box" : [ 310.109, 352.722, 553.913, 445.069 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The term fsoften(rOAD( Xb)) represents the beam-softening factor along the oﬀ-axis distance (OAD) from the beam axis. The spectrum of the photon energy can change slightly along the OAD, and this is reﬂected in the varying photon attenuations. In general, the photons are more attenuated in the medium as the OAD is increased because of the presence of a large number of low-energy photons. The beam-softening factor is deﬁned as"
+  }, {
+    "type" : "paragraph",
+    "id" : 150,
+    "page number" : 5,
+    "bounding box" : [ 130.006, 293.375, 240.657, 326.162 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "1 1 − fSoftening Ratio × rOAD"
+  }, {
+    "type" : "paragraph",
+    "id" : 149,
+    "page number" : 5,
+    "bounding box" : [ 57.827, 306.536, 126.05, 319.427 ],
+    "font" : "CMTI7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "fsoften(rOAD) ="
+  }, {
+    "type" : "paragraph",
+    "id" : 152,
+    "page number" : 5,
+    "bounding box" : [ 248.994, 306.536, 553.889, 319.427 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "(if rOAD < RLimit). (5)"
+  }, {
+    "type" : "paragraph",
+    "id" : 154,
+    "page number" : 5,
+    "bounding box" : [ 43.652, 241.739, 287.443, 266.087 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "In our study, fsoftening Ratio was set to 0.0025 [cm−1] and RLimit was set to 20 cm."
+  }, {
+    "type" : "paragraph",
+    "id" : 155,
+    "page number" : 5,
+    "bounding box" : [ 43.653, 219.57, 287.448, 243.173 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "In general, the ﬂuence is increased as the OAD is increased, and that is so-called horn eﬀect. This eﬀect can"
+  }, {
+    "type" : "paragraph",
+    "id" : 156,
+    "page number" : 5,
+    "bounding box" : [ 310.114, 219.57, 553.898, 266.088 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "be combined with the beam-softening eﬀect to produce a ﬂat dose proﬁle at a speciﬁc depth (e.g., 10 cm). The modiﬁcation of the TERMA by the horn eﬀect can be expressed as"
+  }, {
+    "type" : "paragraph",
+    "id" : 159,
+    "page number" : 5,
+    "bounding box" : [ 244.981, 164.079, 317.86, 189.798 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "fhorn(rOAD( Xb)) 100"
+  }, {
+    "type" : "paragraph",
+    "id" : 161,
+    "level" : "5",
+    "page number" : 5,
+    "bounding box" : [ 319.051, 170.914, 553.888, 183.059 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : ". (6)"
+  }, {
+    "type" : "paragraph",
+    "id" : 158,
+    "page number" : 5,
+    "bounding box" : [ 57.827, 163.84, 241.574, 183.058 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAhorn( Xg) = TERMAspectrum( Xg) ·"
+  }, {
+    "type" : "paragraph",
+    "id" : 163,
+    "page number" : 5,
+    "bounding box" : [ 43.654, 108.966, 287.433, 132.568 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, fhorn(r) [%/cm] is deﬁned as the increased ﬂuence ratio per unit distance."
+  }, {
+    "type" : "paragraph",
+    "id" : 164,
+    "page number" : 5,
+    "bounding box" : [ 43.658, 74.593, 287.473, 109.653 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Finally, beam modiﬁers such as collimators, blocks, MLCs, and trays can lead to the radiation being transmitted to the outer radiation ﬁelds. The transmission ra-"
+  }, {
+    "type" : "paragraph",
+    "id" : 165,
+    "page number" : 5,
+    "bounding box" : [ 310.119, 86.051, 553.933, 132.568 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "tio through the collimators was below 1%, that through the block was 2% – 3%, that through the MLC was below 2%, and that through the tray was 97%. The TERMA of the transmitted radiation was calculated as"
+  }, {
+    "type" : "header",
+    "id" : 166,
+    "page number" : 6,
+    "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 15,
+      "page number" : 6,
+      "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "-2078- Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012"
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 168,
+    "page number" : 6,
+    "bounding box" : [ 156.761, 699.546, 420.637, 726.012 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAhorn(xb,yb) + max(TERMAhorn(x,y)) × ftransmission 1 + ftransmission"
+  }, {
+    "type" : "paragraph",
+    "id" : 167,
+    "page number" : 6,
+    "bounding box" : [ 57.827, 706.381, 152.807, 719.272 ],
+    "font" : "CMTI10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAﬁnal(xb,yb) ="
+  }, {
+    "type" : "paragraph",
+    "id" : 170,
+    "level" : "5",
+    "page number" : 6,
+    "bounding box" : [ 422.327, 707.127, 553.889, 719.272 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : ". (7)"
+  }, {
+    "type" : "image",
+    "id" : 172,
+    "page number" : 6,
+    "bounding box" : [ 45.071, 547.829, 286.243, 669.439 ],
+    "source" : "cho_images/imageFile3.png"
+  }, {
+    "type" : "caption",
+    "id" : 173,
+    "page number" : 6,
+    "bounding box" : [ 43.65, 477.141, 287.421, 538.424 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 3. (Color online) Concepts of collapsed cones: (a) the axial line in a collapsed cone represents the transferred energy in a cone-shaped area at an azimuthal angle ϕ and an altitudinal angle θ. (b) The area of the kernel is quantized by M number of collapsed cones. Each cone line is also quantized by N number of voxels."
+  }, {
+    "type" : "paragraph",
+    "id" : 174,
+    "page number" : 6,
+    "bounding box" : [ 43.65, 420.366, 287.484, 455.425 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, ftransmission denotes the transmission ratio through the beam modiﬁers. The parameter TERMAﬁnal(xb,yb) in Eq. (7) indicates the TERMA value at a cross plane in"
+  }, {
+    "type" : "paragraph",
+    "id" : 175,
+    "page number" : 6,
+    "bounding box" : [ 310.108, 622.614, 553.913, 669.132 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "beam coordinates, and the term max(TERMAhorn(x,y)) denotes the maximum TERMA value in the cross plane. All TERMA values were calculated by using cross planes in the beam coordinates."
+  }, {
+    "type" : "heading",
+    "id" : 176,
+    "level" : "Subtitle",
+    "page number" : 6,
+    "bounding box" : [ 334.246, 572.076, 479.177, 581.042 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "5. Collapsed Cone Convolution"
+  }, {
+    "type" : "paragraph",
+    "id" : 177,
+    "page number" : 6,
+    "bounding box" : [ 310.11, 454.734, 553.925, 547.081 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The dose distribution at a 3D volume was expressed as the convolution between the distribution of the TERMA and the kernel. In the collapsed cone convolution, all the energies transferred from a TERMA voxel were approximated by several tens of collapsed cones. The doses were calculated and summed from only the voxels that were traversed by axial lines in the collapsed cones. The dose distribution was expressed as"
+  }, {
+    "type" : "paragraph",
+    "id" : 182,
+    "page number" : 6,
+    "bounding box" : [ 121.376, 383.42, 127.688, 390.394 ],
+    "font" : "CMMI7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "N"
+  }, {
+    "type" : "paragraph",
+    "id" : 180,
+    "page number" : 6,
+    "bounding box" : [ 103.987, 383.419, 111.582, 390.393 ],
+    "font" : "CMMI7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "M"
+  }, {
+    "type" : "paragraph",
+    "id" : 184,
+    "page number" : 6,
+    "bounding box" : [ 133.758, 363.145, 553.903, 382.363 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "TERMAﬁnal( r) · kprimaryΩ ( xg −  r) + kscatterΩ ( xg −  r) · ρ( r)∆V. (8)"
+  }, {
+    "type" : "paragraph",
+    "id" : 179,
+    "page number" : 6,
+    "bounding box" : [ 57.827, 369.471, 97.513, 382.363 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "D( Xg) ="
+  }, {
+    "type" : "paragraph",
+    "id" : 183,
+    "page number" : 6,
+    "bounding box" : [ 117.902, 359.332, 131.899, 366.306 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "r=0"
+  }, {
+    "type" : "paragraph",
+    "id" : 181,
+    "page number" : 6,
+    "bounding box" : [ 100.273, 359.06, 116.037, 366.034 ],
+    "font" : "CMR7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "Ω=1"
+  }, {
+    "type" : "paragraph",
+    "id" : 186,
+    "page number" : 6,
+    "bounding box" : [ 43.654, 109.714, 287.484, 328.091 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, M denotes the number of collapsed cones, N denotes the number of voxels traversed by an axial line in a collapsed cone, kprimaryΩ ( xg − r) and kscatterΩ ( xg − r) indicate kernel values from the primary and scattered beams, respectively, from a position  r to a position,  xg and ∆V denotes a unit volume. Figure 3 illustrates the concept of collapsed cone convolution. The number M was set to 24 (the number of azimuthal divisions) multiplied with 12 (the number of altitudinal divisions). The kernel data were generated using the sum of weighted monoenergetic kernel values at various energies. Previously reported monoenergetic kernel values obtained from Monte Carlo simulations were used for this purpose [20]. The list of the voxels that were traversed along an axial line in a cone was determined using a Ray-tracing algorithm. The segmented path lengths at each traversed voxel were calculated as density-scaled length to account for th eﬀective mean free-paths of the electrons in a heterogeneous medium."
+  }, {
+    "type" : "paragraph",
+    "id" : 187,
+    "page number" : 6,
+    "bounding box" : [ 43.657, 86.799, 287.439, 110.401 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The divergence of therapeutic beams can cause the kernels to tilt. The tilts of the kernels were accounted for"
+  }, {
+    "type" : "paragraph",
+    "id" : 188,
+    "page number" : 6,
+    "bounding box" : [ 310.117, 281.566, 553.922, 328.083 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "by calculating the tilted altitudinal angles at each cone line. The titled angle was simply calculated by adding the angle of a divergent beam on the voxel with a TERMA value as"
+  }, {
+    "type" : "paragraph",
+    "id" : 189,
+    "page number" : 6,
+    "bounding box" : [ 324.295, 262.877, 415.114, 275.77 ],
+    "font" : "CMTI7",
+    "font size" : 6.974,
+    "text color" : "[0.0]",
+    "content" : "θtilt = θbeam + θcone"
+  }, {
+    "type" : "paragraph",
+    "id" : 191,
+    "page number" : 6,
+    "bounding box" : [ 359.439, 221.812, 553.891, 262.589 ],
+    "font" : "CMTI7",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "( rg −  rsrc) · ( riso −  rsrc) |( rg −  rsrc)| × |( riso −  rsrc)| +θcone. (9)"
+  }, {
+    "type" : "paragraph",
+    "id" : 190,
+    "level" : "6",
+    "page number" : 6,
+    "bounding box" : [ 345.709, 243.699, 386.071, 255.844 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "= arccos"
+  }, {
+    "type" : "paragraph",
+    "id" : 193,
+    "page number" : 6,
+    "bounding box" : [ 310.105, 124.407, 553.917, 216.752 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Here, θtilt denotes the tilt angle of a cone line, θbeam denotes the divergent angle of a traversed beam through a TERMA voxel, and θcone denotes the quantized angle of the cone line. The term  rg denotes a vector to a point with the TERMA voxel,  rsrc represents a vector to the beam source, and  riso represents a vector to the isocenter. Figure 4 illustrates the detailed geometry of a tilted kernel."
+  }, {
+    "type" : "paragraph",
+    "id" : 194,
+    "page number" : 6,
+    "bounding box" : [ 310.105, 78.578, 553.909, 125.095 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Most of the transferred energy at the kernels for MV beams is well known to be deposited at the center region within a diameter of 1 or 2 mm. If the size of the voxel is not suﬃciently small, estimating accurate kernel values"
+  }, {
+    "type" : "header",
+    "id" : 195,
+    "page number" : 7,
+    "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 16,
+      "page number" : 7,
+      "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm · · · – Woong Cho et al. -2079-"
+    } ]
+  }, {
+    "type" : "image",
+    "id" : 196,
+    "page number" : 7,
+    "bounding box" : [ 73.417, 561.239, 257.821, 744.376 ],
+    "source" : "cho_images/imageFile4.png"
+  }, {
+    "type" : "paragraph",
+    "id" : 202,
+    "page number" : 7,
+    "bounding box" : [ 310.104, 686.094, 553.899, 744.068 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "al. suggested that using cumulative kernels instead of differential kernels can provide more accurate kernel values for the center voxels [18]. In our study, the cumulative kernels were generated by integrating the diﬀerential kernels, and the kernel values at a voxel were calculated as"
+  }, {
+    "type" : "paragraph",
+    "id" : 203,
+    "page number" : 7,
+    "bounding box" : [ 310.105, 567.672, 553.909, 679.129 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "ki( ri,θ,φ) = kcum( riouter,θ,φ) − kcum( riinner,θ,φ). (10) Here, kcum denotes a cumulative kernel at a distance, an altitudinal angle θ, and an azimuthal angle φ from the center voxel. The term  riouter denotes the distance from the center voxel to the outer boundary of the ith traversed voxel, and  riinner denotes the distance from a center voxel to the inner boundary of the ith traversed voxel. Figure 5 illustrates the concept of cumulative kernels at discrete voxels."
+  }, {
+    "type" : "list",
+    "id" : 197,
+    "level" : "7",
+    "page number" : 7,
+    "bounding box" : [ 54.992, 376.818, 287.382, 551.834 ],
+    "numbering style" : "arabic numbers",
+    "number of list items" : 2,
+    "next list id" : 224,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 7,
+      "bounding box" : [ 54.992, 542.868, 287.364, 551.834 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 4. (Color online) Illustration of a tilted kernel to",
+      "kids" : [ {
+        "type" : "paragraph",
+        "id" : 25,
+        "page number" : 7,
+        "bounding box" : [ 43.65, 532.404, 211.897, 541.37 ],
+        "font" : "CMR9",
+        "font size" : 8.966,
+        "text color" : "[0.0]",
+        "content" : "account for the eﬀect of beam divergence."
+      }, {
+        "type" : "image",
+        "id" : 26,
+        "page number" : 7,
+        "bounding box" : [ 45.071, 395.189, 286.193, 515.731 ],
+        "source" : "cho_images/imageFile5.png"
+      } ]
+    }, {
+      "type" : "list item",
+      "page number" : 7,
+      "bounding box" : [ 54.992, 376.818, 287.382, 385.784 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 5. (Color online) Concept of cumulative kernels at",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "caption",
+    "id" : 198,
+    "page number" : 7,
+    "bounding box" : [ 43.65, 344.515, 287.427, 375.32 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "discrete voxels. The kernel value at the i-th voxel can be calculated by subtracting the cumulative kernel value at  riinner from the cumulative kernel value at  riouter."
+  }, {
+    "type" : "image",
+    "id" : 199,
+    "page number" : 7,
+    "bounding box" : [ 80.504, 175.147, 250.78, 328.838 ],
+    "source" : "cho_images/imageFile6.png"
+  }, {
+    "type" : "paragraph",
+    "id" : 200,
+    "page number" : 7,
+    "bounding box" : [ 43.65, 125.386, 287.391, 165.742 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 6. Irregular-shaped radiation ﬁeld from the point of view of the beam. The two blocked areas shown in the ﬁgure were generated using MLCs. The collimator was rotated by 90◦"
+  }, {
+    "type" : "paragraph",
+    "id" : 201,
+    "page number" : 7,
+    "bounding box" : [ 43.654, 78.58, 287.429, 102.182 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "for self-deposited voxels at which the energy from the voxel is transferred to itself is very diﬃcult [18]. Lu et"
+  }, {
+    "type" : "heading",
+    "id" : 204,
+    "level" : "Subtitle",
+    "page number" : 7,
+    "bounding box" : [ 334.246, 529.339, 400.811, 538.305 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "6. Evaluations"
+  }, {
+    "type" : "paragraph",
+    "id" : 205,
+    "page number" : 7,
+    "bounding box" : [ 310.106, 341.532, 553.925, 514.078 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The percentage depth doses (PDD) and dose proﬁles at various ﬁeld sizes were calculated in water and compared with the measured dosimetric data. The nominal energies of the photon beams were 6 MV and 15 MV, and the beams were generated using a Clinac 21EX linear accelerator (Varian, Palo Alto, USA). The SSD was set to 100 cm, and the ﬁeld sizes were set to 4 × 4 cm2, 6 × 6 cm2, 10 × 10 cm2, 20 × 20 cm2, 30 × 30 cm2, and 40 × 40 cm2. The depths of the dose proﬁles were set to 10 cm. The size of the dose calculation grid was set to 0.25 cm, the numbers of divisions of the azimuthal angle was set to 24, and the number of divisions of the altitudinal angles was set to 12. All of the parameters in the algorithms were determined using an optimization method to ﬁt the calculated doses to the measured doses."
+  }, {
+    "type" : "paragraph",
+    "id" : 206,
+    "page number" : 7,
+    "bounding box" : [ 310.106, 215.501, 553.931, 342.22 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The dose distribution for an irregularly shaped radiation ﬁeld was also veriﬁed as follows: An irregularly shaped radiation ﬁeld (shown in Fig. 6) was generated, and the dose distribution at a depth of 10 cm was calculated using the implemented CCC algorithm and the pencil beam algorithm that is used in a commercialized RTP system (Eclipse, Varian, Palo Alto, USA). EDR2 radiographic ﬁlms were irradiated under identical conditions for both cases. The dose proﬁle at a cross plane was extracted from the scanned ﬁlm and was compared to the calculated doses in each case."
+  }, {
+    "type" : "heading",
+    "id" : 207,
+    "level" : "Subtitle",
+    "page number" : 7,
+    "bounding box" : [ 343.233, 175.918, 520.774, 187.833 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "III. RESULTS AND DISCUSSION"
+  }, {
+    "type" : "heading",
+    "id" : 208,
+    "level" : "Subtitle",
+    "page number" : 7,
+    "bounding box" : [ 310.11, 139.802, 553.895, 159.231 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "1. Calculation of Fluences, TERMA Values, and Doses"
+  }, {
+    "type" : "paragraph",
+    "id" : 209,
+    "page number" : 7,
+    "bounding box" : [ 310.107, 78.579, 553.918, 125.096 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Figure 7 shows the relative distributions of the ﬂuence, TERMA values, and doses for a ﬁeld size of 10 × 10 cm2, SSD of 100 cm and 6 MV photon beam. All the data were normalized to the corresponding maximum data values."
+  }, {
+    "type" : "header",
+    "id" : 210,
+    "page number" : 8,
+    "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 17,
+      "page number" : 8,
+      "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "-2080- Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012"
+    } ]
+  }, {
+    "type" : "image",
+    "id" : 211,
+    "page number" : 8,
+    "bounding box" : [ 45.071, 569.36, 286.057, 744.376 ],
+    "source" : "cho_images/imageFile7.png"
+  }, {
+    "type" : "list",
+    "id" : 212,
+    "level" : "8",
+    "page number" : 8,
+    "bounding box" : [ 43.65, 273.552, 287.427, 559.955 ],
+    "numbering style" : "unknown style",
+    "number of list items" : 2,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 8,
+      "bounding box" : [ 43.65, 519.604, 287.427, 559.955 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 7. Comparison of calculated ﬂuences. All the data values were acquired or calculated for a ﬁeld size of 10 × 10 cm2, a source-to-surface distance of 100 cm, and a 6 MV photon beam obtained using a Varian 21EX linear accelerator.",
+      "kids" : [ {
+        "type" : "image",
+        "id" : 1,
+        "page number" : 8,
+        "bounding box" : [ 45.071, 365.151, 286.205, 505.451 ],
+        "source" : "cho_images/imageFile8.png"
+      } ]
+    }, {
+      "type" : "list item",
+      "page number" : 8,
+      "bounding box" : [ 43.65, 273.552, 287.407, 355.746 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 8. Calculated TERMA proﬁles and dose proﬁle: TERMA A: TERMA value upon considering attenuation and beam divergence; TERMA B: TERMA A + horn eﬀect; TERMA C: TERMA B + beam-softening eﬀect; Dose proﬁle: convolved with kernel and TERMA C. All the data were acquired or calculated for a depth of 10 cm, a ﬁeld size of 10 × 10 cm2, at 100 cm SSD, and for a 6 MV photon beam obtained using a Varian 21EX linear accelerator.",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 213,
+    "page number" : 8,
+    "bounding box" : [ 43.654, 181.691, 287.469, 251.123 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The variation in the ﬂuence observed in Fig. 7 is due to the inverse square law to explain the beam divergence, and the variation in TERMA values is due to the beam attenuation in a medium. The variation in dose results from the convolution process, thereby leading to the appearance of a build-up region, as seen in the ﬁgure."
+  }, {
+    "type" : "paragraph",
+    "id" : 214,
+    "page number" : 8,
+    "bounding box" : [ 43.654, 78.574, 287.478, 182.379 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Figure 8 shows the lateral changes at each step of the TERMA calculations and the dose calculations along the lateral proﬁle. The TERMA A values only account for the attenuation of photons in water, and no signiﬁcant diﬀerence was observed between the TERMA A proﬁle and the ﬂuence proﬁle. The TERMA B curve is subject to the horn eﬀect when compared with the TERMA A proﬁle, and this horn eﬀect is suppressed by the beamsoftening eﬀect in the TERMA C curve. The beam-"
+  }, {
+    "type" : "image",
+    "id" : 215,
+    "page number" : 8,
+    "bounding box" : [ 311.528, 582.046, 552.512, 744.383 ],
+    "source" : "cho_images/imageFile9.png"
+  }, {
+    "type" : "list",
+    "id" : 216,
+    "level" : "7",
+    "page number" : 8,
+    "bounding box" : [ 321.449, 338.21, 553.857, 572.641 ],
+    "numbering style" : "arabic numbers",
+    "number of list items" : 2,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 8,
+      "bounding box" : [ 321.449, 563.675, 553.848, 572.641 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 9. Comparison between measured percentage depth",
+      "kids" : [ {
+        "type" : "paragraph",
+        "id" : 23,
+        "page number" : 8,
+        "bounding box" : [ 310.107, 532.285, 553.866, 562.177 ],
+        "font" : "CMR9",
+        "font size" : 8.966,
+        "text color" : "[0.0]",
+        "content" : "doses and calculated percentage depth doses obtained using the collapsed cone convolution algorithm for various ﬁeld sizes for a 6 MV photon beam."
+      }, {
+        "type" : "image",
+        "id" : 24,
+        "page number" : 8,
+        "bounding box" : [ 311.528, 356.581, 552.571, 518.363 ],
+        "source" : "cho_images/imageFile10.png"
+      } ]
+    }, {
+      "type" : "list item",
+      "page number" : 8,
+      "bounding box" : [ 321.449, 338.21, 553.857, 347.176 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Fig. 10. Comparison between measured percentage depth",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 217,
+    "page number" : 8,
+    "bounding box" : [ 310.107, 306.82, 553.866, 336.712 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "doses and calculated percentage depth doses obtained using collapsed cone convolution algorithm for various ﬁeld sizes for 15 MV photon beam."
+  }, {
+    "type" : "paragraph",
+    "id" : 218,
+    "page number" : 8,
+    "bounding box" : [ 310.11, 215.191, 553.925, 284.623 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "softening eﬀect did not cause any signiﬁcant changes near the surface regions. However, its eﬀects were signiﬁcant at greater depths (e.g., at a depth of 10 cm), as seen in Fig. 8. The ﬁnal dose proﬁle showed a signiﬁcant reduction in the shoulder region because of the convolution process."
+  }, {
+    "type" : "heading",
+    "id" : 219,
+    "level" : "Subtitle",
+    "page number" : 8,
+    "bounding box" : [ 334.246, 175.281, 460.156, 184.247 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "2. Veriﬁcations with PDDs"
+  }, {
+    "type" : "paragraph",
+    "id" : 220,
+    "page number" : 8,
+    "bounding box" : [ 310.11, 78.578, 553.915, 159.467 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Figures 9 and 10 show comparisons between the calculated and the measured PDDs for the 6 MV and the 15 MV photon beams. For the 6 MV and the 15 MV beams, most of the calculated doses showed good agreement with the measured doses to within 0.7% dose difference, except in the build-up regions. The calculated PDDs for the 15 MV beams are similar to those for the"
+  }, {
+    "type" : "header",
+    "id" : 221,
+    "page number" : 9,
+    "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 18,
+      "page number" : 9,
+      "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm · · · – Woong Cho et al. -2081-"
+    } ]
+  }, {
+    "type" : "image",
+    "id" : 222,
+    "page number" : 9,
+    "bounding box" : [ 45.071, 590.868, 286.105, 744.379 ],
+    "source" : "cho_images/imageFile11.png"
+  }, {
+    "type" : "caption",
+    "id" : 223,
+    "page number" : 9,
+    "bounding box" : [ 43.65, 530.643, 287.409, 581.463 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 11. Comparison between measured dose proﬁles and calculated dose proﬁles obtained using the collapsed cone convolution algorithm for a 6 MV photon beam. All the data were acquired in water at a depth of 10 cm and at 100 cm SSD."
+  }, {
+    "type" : "image",
+    "id" : 227,
+    "page number" : 9,
+    "bounding box" : [ 311.528, 576.328, 552.857, 744.375 ],
+    "source" : "cho_images/imageFile12.png"
+  }, {
+    "type" : "caption",
+    "id" : 228,
+    "page number" : 9,
+    "bounding box" : [ 310.107, 516.103, 553.875, 566.923 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 12. Comparison between measured dose proﬁles and calculated dose proﬁles obtained using collapsed cone convolution algorithm for a 15 MV photon beam. All the data values were acquired in water at a depth of 10 cm and a source-to-surface distance of 100 cm."
+  }, {
+    "type" : "list",
+    "id" : 224,
+    "level" : "7",
+    "page number" : 9,
+    "bounding box" : [ 43.654, 452.929, 287.439, 499.446 ],
+    "numbering style" : "arabic numbers",
+    "number of list items" : 1,
+    "previous list id" : 197,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 9,
+      "bounding box" : [ 43.654, 452.929, 287.439, 499.446 ],
+      "font" : "CMR10",
+      "font size" : 9.963,
+      "text color" : "[0.0]",
+      "content" : "6 MV beams. At the build-up regions, overestimates of the calculated doses were observed for relatively small ﬁeld sizes; furthermore, underestimates were observed for large ﬁeld sizes.",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 225,
+    "page number" : 9,
+    "bounding box" : [ 43.654, 281.067, 287.473, 453.616 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The underestimates at the build-up regions were more distinct for the 15 MV beams, which was resulted due to the absence of a model to account for doses from contaminant electrons. The dose from contaminant electrons arises from ﬂattening ﬁlters, primary collimators, jaws, and extra structures in the gantry head, and the portions of the doses increase as the ﬁeld size is increased. The doses from contaminant electrons are maximum at the surface regions; subsequently, they decrease exponentially up to a depth of 5 cm [21]. The variation in the doses from the contaminant electrons along the lateral direction can be modeled by using a Gaussian model. The use of these simple models can reduce the diﬀerence between the calculated and the measured PDDs; however, this topic is beyond the scope of our study."
+  }, {
+    "type" : "paragraph",
+    "id" : 226,
+    "page number" : 9,
+    "bounding box" : [ 43.654, 74.833, 287.488, 281.755 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The overestimates observed for small ﬁeld sizes appear to originate due to the limitation of using a spectrum model with a log-nominal Gaussian distribution. This model has only two controllable parameters (the mean energy and the standard deviation), and these parameters appear insuﬃcient to describe all possible photon spectra. A more sophisticated spectrum model using three controllable parameters was developed by Ali and Rogers; however, this model is valid only for Monte Carlo simulations [2]. The spectrum model for the semianalytical algorithm for dose calculations uses a type of virtual photon spectrum rather than an actual photon spectrum because the algorithm uses several approximations and fudge factors to enhance the computational speed; thus, the use of an actual spectrum can generate dose errors. One of the solutions to reduce the dose diﬀerences at the PDDs may be the application of a modeling method using arbitrary spectral shapes."
+  }, {
+    "type" : "heading",
+    "id" : 229,
+    "level" : "Subtitle",
+    "page number" : 9,
+    "bounding box" : [ 334.243, 485.26, 493.316, 494.226 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "3. Veriﬁcations with Dose Proﬁles"
+  }, {
+    "type" : "paragraph",
+    "id" : 230,
+    "page number" : 9,
+    "bounding box" : [ 310.11, 172.336, 553.925, 470.917 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Figures 11 and 12 show comparisons of the results for the measured dose proﬁles and the calculated dose proﬁles with the algorithm for various ﬁeld sizes. Most of the calculated doses in the dose proﬁles showed good agreements with the measured doses, to within 2% dose diﬀerence, except in the penumbra regions. The upper penumbra regions, in which the relative dose values were about 80% – 90%, show approximately 10% overestimates because of the high gradient of the dose curves; however, the distance to agreement (DToA) in these regions were within 1 mm. For large ﬁeld sizes in the case of the 15 MV beam, 2% – 3% overestimates were observed in the lower penumbra regions, and these diﬀerences resulted from the limitations of the beam source model, particularly with respect to the inaccuracy in the extra scattered source term. By controlling the model parameters of the beam source model, these errors can be rectiﬁed; however, underestimares can still occur for small ﬁeld sizes. Strong need exists to ﬁnd a balance between these two types of errors (i.e., overestimates and underestimates) via the optimization of the model parameters in order to ensure good agreement between the calculated and the measured doses in all cases. It is to be noted that a 3% dose diﬀerence in the lower penumbra regions is acceptable for clinical cases according to a recommended TG report [3]."
+  }, {
+    "type" : "heading",
+    "id" : 231,
+    "level" : "Subtitle",
+    "page number" : 9,
+    "bounding box" : [ 310.11, 129.73, 553.902, 149.16 ],
+    "heading level" : 3,
+    "font" : "CMBX9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "4. Veriﬁcation of Algorithm Accuracy with Irregularly Shaped Radiation Field"
+  }, {
+    "type" : "paragraph",
+    "id" : 232,
+    "page number" : 9,
+    "bounding box" : [ 310.11, 78.579, 553.907, 113.639 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "Figure 13 shows the results obtained for the dose distributions for the irregularly shaped radiation ﬁeld shown in Fig. 6. Figure 13(a) shows an axial view of the"
+  }, {
+    "type" : "header",
+    "id" : 233,
+    "page number" : 10,
+    "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 19,
+      "page number" : 10,
+      "bounding box" : [ 43.654, 756.31, 553.848, 765.276 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "-2082- Journal of the Korean Physical Society, Vol. 61, No. 12, December 2012"
+    } ]
+  }, {
+    "type" : "image",
+    "id" : 234,
+    "page number" : 10,
+    "bounding box" : [ 43.654, 609.873, 553.924, 744.378 ],
+    "source" : "cho_images/imageFile13.png"
+  }, {
+    "type" : "caption",
+    "id" : 235,
+    "page number" : 10,
+    "bounding box" : [ 43.65, 560.112, 553.797, 600.468 ],
+    "font" : "CMR9",
+    "font size" : 8.966,
+    "text color" : "[0.0]",
+    "content" : "Fig. 13. Comparison of dose distributions for measured doses from the EDR2 ﬁlm, the pencil beam algorithm on Eclipse RTP system, and the implemented collapsed cone convolution (CCC) algorithm: (a) Axial view of the dose distribution obtained using the CCC algorithm, (b) coronal view of the dose distribution obtained using the CCC algorithm, and (c) comparison of the results."
+  }, {
+    "type" : "paragraph",
+    "id" : 236,
+    "page number" : 10,
+    "bounding box" : [ 43.654, 241.553, 287.488, 540.134 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "dose distributions with the implemented CCC algorithm, and Fig. 13(b) shows a coronal view of the dose distributions. Although the ﬁeld was narrow and the width of the open region was 4 cm, the doses from the scattered photons and electrons produced in the medium were accurately simulated. Figure 13(c) shows the comparison of the measured doses obtained on EDR ﬁlm, the calculated doses obtained with the pencil beam algorithm on a commercialized Eclipse RTP system, and the calculated doses obtained using the implemented CCC algorithm along the line from A to B in Fig. 13(a). As observed in the ﬁgure, good agreements exist between the calculated and the measured doses in most regions of the curves. The pencil beam algorithm shows small underestimates in the high-dose regions; however, our implemented algorithm shows more acceptable ﬁts to the measured doses. Further, it is to be noted that the CCC algorithm used polyenergetic kernel data, and this could simulate a more realistic energy transfer in the narrowdose regions. The pencil beam algorithm used a type of approximation for the kernel using four or ﬁve free parameters, and this might lead to loss of ﬂexibility in the simulations for special cases such as the narrow ﬁeld case. Some disagreements were observed at X = −6 cm; however, these errors appeared to be dosimetric errors that occurred during the ﬁlm measurements."
+  }, {
+    "type" : "paragraph",
+    "id" : 237,
+    "page number" : 10,
+    "bounding box" : [ 43.664, 81.149, 287.478, 242.241 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "The CCC algorithm required a series of beam modeling processes to determine the optimum model parameters, such as the mean energy and the standard deviation of the photon spectrum, the source strengths for beam source modeling, the horn factor, the transmission factor, and the beam-softening factor for the calculations of the TERMA. All of these parameters were determined via an optimization method using the steepest descent method; however, our approach still had several problems. First, the local minimization of the optimization was a major problem because most of the optimization was a non-convex optimization. This problem was solved using a heuristic approach by using the proper initial values or by changing values upon optimization; however,"
+  }, {
+    "type" : "paragraph",
+    "id" : 238,
+    "page number" : 10,
+    "bounding box" : [ 310.124, 436.31, 553.949, 540.114 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "it led to greater computational burdens. In the light of model optimization, several approaches, such as simulated annealing algorithms or genetic algorithms have been used to avoid local minimization, although these methods require long computational times. Because recent techniques that use a parallel processing graphic processing unit (GPU) or cloud computing will be able to reduce computational time by a factor of 200, this does not appear to be a critical issue [22,23]."
+  }, {
+    "type" : "heading",
+    "id" : 239,
+    "level" : "Subtitle",
+    "page number" : 10,
+    "bounding box" : [ 382.954, 397.833, 481.08, 409.748 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "IV. CONCLUSION"
+  }, {
+    "type" : "paragraph",
+    "id" : 240,
+    "page number" : 10,
+    "bounding box" : [ 310.112, 165.8, 553.939, 384.144 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "We implemented a collapsed cone convolution algorithm for dose calculations in a treatment planning system. We provided an integrated solution to various issues with respect to the semi-analytical model used for dose calculations; our solution included the use of polyenergetic photon spectra, polyenergetic kernels, and the multi-beam source model. Several physical phenomena, such as beam divergence, kernel tilting, the horn eﬀect, the beam-softening eﬀect in a medium, and the beam transmission via collimators and MLCs, were also considered in the algorithm. The calculated doses as regards to the PDDs, the dose proﬁles, and the doses for an irregular-shaped ﬁeld were veriﬁed, and the obtained results were acceptable for clinical purposes in radiation therapy. Certain modiﬁcations to the dose model to account for the eﬀects of contaminant electrons or simulations may be needed for ﬁelds smaller than a size of 3 × 3 cm2 in order to enhance the accuracy of our approach; these will form the topic of future studies."
+  }, {
+    "type" : "heading",
+    "id" : 241,
+    "level" : "Subtitle",
+    "page number" : 10,
+    "bounding box" : [ 367.698, 127.323, 496.316, 139.239 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "ACKNOWLEDGMENTS"
+  }, {
+    "type" : "paragraph",
+    "id" : 242,
+    "page number" : 10,
+    "bounding box" : [ 310.112, 78.574, 553.926, 113.634 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "This work was supported by the Leading Foreign Research Institute Recruitment Program through the National Research Foundation of Korea (NRFK) grant"
+  }, {
+    "type" : "header",
+    "id" : 243,
+    "page number" : 11,
+    "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+    "kids" : [ {
+      "type" : "heading",
+      "id" : 20,
+      "page number" : 11,
+      "bounding box" : [ 43.654, 749.962, 553.896, 765.518 ],
+      "heading level" : 4,
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "Practical Implementation of a Collapsed Cone Convolution Algorithm · · · – Woong Cho et al. -2083-"
+    } ]
+  }, {
+    "type" : "paragraph",
+    "id" : 244,
+    "page number" : 11,
+    "bounding box" : [ 43.654, 686.094, 287.489, 744.069 ],
+    "font" : "CMR10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "funded by the Ministry of Education, Science, and Technology(MEST), (Grant No. 2009-00420) and the Korea Heavy-ion Medical Accelerator project grant funded by the Korean government (MEST) (Grant No. 2012K001141)."
+  }, {
+    "type" : "heading",
+    "id" : 245,
+    "level" : "Subtitle",
+    "page number" : 11,
+    "bounding box" : [ 126.486, 646.292, 204.627, 658.208 ],
+    "heading level" : 2,
+    "font" : "CMBX10",
+    "font size" : 9.963,
+    "text color" : "[0.0]",
+    "content" : "REFERENCES"
+  }, {
+    "type" : "list",
+    "id" : 246,
+    "level" : "8",
+    "page number" : 11,
+    "bounding box" : [ 48.252, 442.099, 287.429, 628.941 ],
+    "numbering style" : "arabic numbers",
+    "number of list items" : 9,
+    "next list id" : 247,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.261, 609.512, 287.429, 628.941 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[1] F. M. Kahn, The Physics of Radiation Therapy (Lippincott Williams & Wilkins, Philadelphia, 2003).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.27, 588.585, 287.429, 608.015 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[2] E. S. M. Ali and D. W. O. Rogers, Phys. Med. Biol. 57, 31 (2011).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.27, 567.659, 287.429, 587.088 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[3] B. Fraass, K. Doppke, M. Hunt, G. Kutcher, G. Starkschall, R. Stern and J. V. Dyke, Med. Phys. 25, 1773",
+      "kids" : [ {
+        "type" : "paragraph",
+        "id" : 21,
+        "level" : "9",
+        "page number" : 11,
+        "bounding box" : [ 61.979, 557.195, 90.136, 566.161 ],
+        "font" : "CMR9",
+        "font size" : 8.966,
+        "text color" : "[0.0]",
+        "content" : "(1998)."
+      } ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.27, 536.269, 287.33, 555.698 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[4] T. R. Mackie, J. W. Scrimger and J. J. Battista, Med. Phys. 12, 188 (1984).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.261, 525.806, 287.42, 534.772 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[5] R. Mohan, C. Chui and L. Lidofsky, Med. Phys. 13, 64",
+      "kids" : [ {
+        "type" : "paragraph",
+        "id" : 22,
+        "level" : "9",
+        "page number" : 11,
+        "bounding box" : [ 61.97, 515.342, 90.127, 524.308 ],
+        "font" : "CMR9",
+        "font size" : 8.966,
+        "text color" : "[0.0]",
+        "content" : "(1985)."
+      } ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.261, 494.416, 287.42, 513.845 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[6] A. Ahnesjo, A. Ndreo and A. Brahme, Acta Oncol. 26, 49 (1986).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.261, 483.952, 265.641, 492.918 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[7] R. Mohan and C. Chui, Med. Phys. 14, 70 (1987).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.261, 463.026, 287.339, 482.455 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[8] A. L. Boyer, Y. Zhu, L. Wang and P. Francois, Med. Phys. 16, 248 (1988).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 48.252, 442.099, 287.33, 461.528 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[9] M. Miften, M. Wiesmeyer, S. Monthofer and K. Krippner, Phys. Med. Biol. 45, 817 (2000).",
+      "kids" : [ ]
+    } ]
+  }, {
+    "type" : "list",
+    "id" : 247,
+    "level" : "8",
+    "page number" : 11,
+    "bounding box" : [ 310.05, 460.085, 553.836, 741.097 ],
+    "numbering style" : "arabic numbers",
+    "number of list items" : 14,
+    "previous list id" : 246,
+    "list items" : [ {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 721.668, 553.755, 741.097 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[10] H. H. Liu, T. R. Mackie and E. C. McCullough, Med. Phys. 24, 1960 (1997).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 700.741, 553.755, 720.17 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[11] H. H. Liu, T. R. Mackie and E. C. McCullough, Med. Phys. 24, 1975 (1997).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 679.814, 553.791, 699.244 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[12] Y. Yang, L. Xing, A. L. Boyer, Y. Song and Y. Hu, Med. Phys. 29, 2024 (2002).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 658.888, 553.755, 678.317 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[13] H. H. Liu, T. R. Mackie and E. C. McCullough, Med. Phys. 24, 1729 (1997).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 648.425, 488.743, 657.391 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[14] A. Ahnesjo, Med. Phys. 16, 577 (1989).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 637.961, 520.303, 646.927 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[15] J. M. Lydon, Phys. Med. Biol. 43, 1813 (1998).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.095, 617.035, 553.755, 636.464 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[16] M. M. Aspradakis, R. H. Morrison, N. D. Richmond and A. Steele, Phys. Med. Biol. 48, 2873 (2003).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.086, 596.108, 553.791, 615.537 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[17] A. Ahnesj¨o, L. Weber, A. Murman, M. Saxner, I. Thorslund and E. Traneus, Med. Phys. 32, 1722 (2005).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.077, 575.181, 553.71, 594.611 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[18] W. Lu, G. H. Olivera, M. L. Chen, P. J. Reckwerdt and T. R. Mackie, Phys. Med. Biol. 50, 655(2005).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.077, 554.255, 553.719, 573.684 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[19] W. Cho, K. N. Kielar, E. Mok, L. Xing, J. Park, W. Jung and T. Suh, Med. Phys. 38, 1931 (2011).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.077, 533.328, 553.71, 552.757 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[20] T. R. Mackie, A. F. Bielajew, D. W. O. Rogers and J. J. Battista, Phys. Med. Biol. 33, 1 (1988).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.068, 501.938, 553.836, 531.831 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[21] A. L. Medina, A. Teijeiro, J. Garcia, J. Esperon, J. A. Terron, D. P. Ruiz and M. C. Carrion, Med. Phys. 32, 1281 (2005).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.059, 481.011, 553.827, 500.441 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[22] S. Hissoiny, B. Ozell and P. Despr´es, Med. Phys. 37, 1029 (2010).",
+      "kids" : [ ]
+    }, {
+      "type" : "list item",
+      "page number" : 11,
+      "bounding box" : [ 310.05, 460.085, 553.728, 479.514 ],
+      "font" : "CMR9",
+      "font size" : 8.966,
+      "text color" : "[0.0]",
+      "content" : "[23] B. Zhou, C. X. Yu, D. Z. Chen and X. S. Hud, Med. Phys. 37, 5593 (2010).",
+      "kids" : [ ]
+    } ]
+  } ]
+}
